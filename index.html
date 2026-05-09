@@ -3,297 +3,247 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ConcoursoBR — Concursos para Historiador, Pedagogo e Arquivologista</title>
+<title>ConcoursoBR - Concursos Publicos 2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --ink:       #0e0e0e;
-    --paper:     #f5f1eb;
-    --cream:     #ede8e0;
-    --gold:      #b8860b;
-    --gold-lt:   #d4a017;
-    --rust:      #8b2a1a;
-    --sage:      #3d5a47;
-    --slate:     #2c3e50;
-    --muted:     #6b6560;
-    --border:    #d0c9be;
-    --open-bg:   #edf7ed;
-    --open-fg:   #1a5c2a;
-    --prev-bg:   #fdf4e3;
-    --prev-fg:   #7a4f00;
-    --no-bg:     #f0f0f0;
-    --no-fg:     #555;
+:root{--ink:#0e0e0e;--paper:#f5f1eb;--cream:#ede8e0;--gold:#b8860b;--gold-lt:#d4a017;--rust:#8b2a1a;--sage:#3d5a47;--slate:#2c3e50;--muted:#6b6560;--border:#d0c9be;--open-bg:#edf7ed;--open-fg:#1a5c2a;--prev-bg:#fdf4e3;--prev-fg:#7a4f00;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',sans-serif;background:var(--paper);color:var(--ink);font-size:15px;line-height:1.65;}
+header{background:var(--ink);color:var(--paper);padding:1rem 2rem;border-bottom:3px solid var(--gold);}
+.header-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;}
+.logo{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:900;color:var(--paper);text-decoration:none;}
+.logo span{color:var(--gold-lt);}
+.header-meta{font-size:0.75rem;color:#aaa;text-align:right;}
+.alert{background:var(--rust);color:#fff;padding:0.75rem 2rem;font-size:0.82rem;text-align:center;}
+.alert strong{color:#ffd580;}
+.hero{background:var(--ink);color:var(--paper);padding:4rem 2rem;}
+.hero-inner{max-width:1200px;margin:0 auto;}
+.hero-eyebrow{font-size:0.7rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold-lt);margin-bottom:1.2rem;}
+.hero h1{font-family:'Playfair Display',serif;font-size:2.8rem;font-weight:900;line-height:1.1;max-width:680px;margin-bottom:1.4rem;}
+.hero h1 em{font-style:italic;color:var(--gold-lt);}
+.hero-sub{font-size:1rem;color:#bbb;max-width:520px;margin-bottom:2.5rem;}
+.hero-stats{display:flex;gap:2.5rem;flex-wrap:wrap;}
+.stat-num{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--gold-lt);}
+.stat-label{font-size:0.72rem;letter-spacing:1px;text-transform:uppercase;color:#888;}
+.filters-wrap{background:var(--cream);border-bottom:1px solid var(--border);padding:1.2rem 2rem;}
+.filters-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap;}
+.filter-label{font-size:0.72rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);font-weight:500;}
+.pill{border:1.5px solid var(--border);border-radius:999px;padding:0.35rem 1rem;font-size:0.8rem;background:var(--paper);color:var(--ink);cursor:pointer;font-family:inherit;}
+.pill:hover{border-color:var(--gold);color:var(--gold);}
+.pill.active{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+main{max-width:1200px;margin:0 auto;padding:2.5rem 2rem 4rem;}
+.section-head{display:flex;align-items:baseline;gap:1rem;margin-bottom:1.8rem;padding-bottom:0.8rem;border-bottom:1px solid var(--border);}
+.section-title{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;}
+.section-count{font-size:0.75rem;color:var(--muted);}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:1.4rem;margin-bottom:3.5rem;}
+.card{background:#fff;border:1px solid var(--border);border-radius:4px;overflow:hidden;display:flex;flex-direction:column;transition:transform 0.2s,box-shadow 0.2s;}
+.card:hover{box-shadow:0 8px 32px rgba(14,14,14,0.1);transform:translateY(-2px);}
+.card-accent{height:4px;background:var(--gold);}
+.card-accent.mpe{background:linear-gradient(90deg,var(--rust),var(--gold));}
+.card-accent.tj{background:linear-gradient(90deg,var(--slate),#4a7fa5);}
+.card-accent.pref{background:linear-gradient(90deg,var(--sage),#6ba88e);}
+.card-body{padding:1.4rem 1.5rem 1rem;flex:1;}
+.card-tags{display:flex;gap:0.4rem;flex-wrap:wrap;margin-bottom:0.9rem;}
+.tag{font-size:0.68rem;letter-spacing:0.8px;text-transform:uppercase;padding:0.2rem 0.55rem;border-radius:3px;font-weight:500;}
+.tag-status-open{background:var(--open-bg);color:var(--open-fg);}
+.tag-status-prev{background:var(--prev-bg);color:var(--prev-fg);}
+.tag-cargo-hist{background:#e8f0f8;color:#1a3a5c;}
+.tag-cargo-ped{background:#e8f5ee;color:#1a4a2e;}
+.tag-orgao{background:#f0ede8;color:#3a2a1a;}
+.card h2{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;line-height:1.3;margin-bottom:0.4rem;}
+.card-cargo{font-size:0.82rem;color:var(--muted);margin-bottom:0.9rem;}
+.card-desc{font-size:0.84rem;color:#444;line-height:1.6;margin-bottom:1rem;}
+.card-meta{display:grid;grid-template-columns:1fr 1fr;gap:0.5rem 1rem;background:#fafaf8;border-top:1px solid var(--border);padding:0.9rem 1.5rem;font-size:0.78rem;}
+.meta-key{font-size:0.65rem;letter-spacing:1px;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:0.1rem;}
+.meta-val{font-weight:500;color:var(--ink);}
+.meta-val.salary{color:var(--sage);font-weight:600;}
+.meta-val.date{color:var(--rust);}
+.card-footer{padding:0.9rem 1.5rem;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--border);gap:0.5rem;flex-wrap:wrap;}
+.card-banca{font-size:0.73rem;color:var(--muted);}
+.card-banca strong{color:var(--ink);}
+.btn-edital{font-size:0.76rem;font-weight:500;padding:0.45rem 1rem;border-radius:3px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);text-decoration:none;}
+.btn-edital:hover{background:var(--ink);color:var(--paper);}
+.notice-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem;margin-bottom:3.5rem;}
+.notice-card{background:#fff;border:1px solid var(--border);border-left:4px solid var(--gold);border-radius:4px;padding:1.2rem 1.4rem;}
+.notice-card h3{font-family:'Playfair Display',serif;font-size:0.95rem;font-weight:700;margin-bottom:0.4rem;}
+.notice-card p{font-size:0.8rem;color:var(--muted);line-height:1.55;}
+.notice-card.watch{border-left-color:var(--slate);}
+.notice-card.alert-style{border-left-color:var(--rust);}
+.table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:4px;margin-bottom:3.5rem;}
+table{width:100%;border-collapse:collapse;font-size:0.82rem;background:#fff;}
+thead tr{background:var(--ink);color:var(--paper);}
+thead th{padding:0.8rem 1rem;text-align:left;font-size:0.68rem;letter-spacing:1px;text-transform:uppercase;font-weight:500;}
+tbody tr{border-bottom:1px solid var(--border);}
+tbody tr:hover{background:var(--cream);}
+td{padding:0.75rem 1rem;}
+.badge{display:inline-block;font-size:0.68rem;padding:0.15rem 0.5rem;border-radius:3px;font-weight:500;}
+footer{background:var(--ink);color:#888;padding:2.5rem 2rem;font-size:0.78rem;text-align:center;}
+footer strong{color:var(--paper);}
+.footer-inner{max-width:1200px;margin:0 auto;}
+.footer-note{margin-top:0.6rem;font-size:0.72rem;color:#555;}
+.card[data-hidden]{display:none;}
+</style>
+</head>
+<body>
+<header>
+<div class="header-inner">
+<a href="#" class="logo">Concurso<span>BR</span></a>
+<div class="header-meta">Atualizado em 06/05/2026<br>Historiador - Pedagogo - Arquivologista</div>
+</div>
+</header>
+<div class="alert"><strong>MP-ES:</strong> Inscricoes prorrogadas ate <strong>11/06/2026</strong> | <strong>Paracatu/MG:</strong> Inscricoes abrem em <strong>15/06/2026</strong></div>
+<section class="hero">
+<div class="hero-inner">
+<div class="hero-eyebrow">Portal de Concursos 2026</div>
+<h1>Oportunidades para <em>Historiador, Pedagogo</em> e Arquivologista</h1>
+<p class="hero-sub">Acompanhe os concursos publicos com inscricoes abertas e previstas para 2026, filtrados e verificados por cargo, nivel superior.</p>
+<div class="hero-stats">
+<div><div class="stat-num">4</div><div class="stat-label">Concursos</div></div>
+<div><div class="stat-num">2</div><div class="stat-label">Abertos agora</div></div>
+<div><div class="stat-num">12</div><div class="stat-label">Fontes pesquisadas</div></div>
+<div><div class="stat-num">3</div><div class="stat-label">Cargos monitorados</div></div>
+</div>
+</div>
+</section>
+<div class="filters-wrap">
+<div class="filters-inner">
+<span class="filter-label">Filtrar por:</span>
+<button class="pill active" onclick="filtrar('todos',this)">Todos</button>
+<button class="pill" onclick="filtrar('historiador',this)">Historiador</button>
+<button class="pill" onclick="filtrar('pedagogo',this)">Pedagogo</button>
+<button class="pill" onclick="filtrar('arquivologista',this)">Arquivologista</button>
+<button class="pill" onclick="filtrar('aberto',this)">Inscricoes Abertas</button>
+<button class="pill" onclick="filtrar('previsto',this)">Previstos</button>
+</div>
+</div>
+<main>
+<div class="section-head"><h2 class="section-title">Inscricoes Abertas e Previstas</h2><span class="section-count" id="contador">4 concursos</span></div>
+<div class="cards">
+<article class="card" data-cargo="historiador" data-status="aberto">
+<div class="card-accent mpe"></div>
+<div class="card-body">
+<div class="card-tags"><span class="tag tag-status-open">Aberto</span><span class="tag tag-cargo-hist">Historiador</span><span class="tag tag-orgao">MPE</span></div>
+<h2>Concurso MP-ES 2026</h2>
+<div class="card-cargo">Agente Tecnico - Especialidade: Historiador</div>
+<p class="card-desc">Ministerio Publico do Estado do Espirito Santo abre 60 vagas para cargos de nivel medio e superior. Inclui 1 vaga de Agente Tecnico com especialidade em Historiador. Organizado pela FGV.</p>
+</div>
+<div class="card-meta">
+<div><span class="meta-key">Salario inicial</span><span class="meta-val salary">R$ 7.312,44</span></div>
+<div><span class="meta-key">Vagas</span><span class="meta-val">1 vaga</span></div>
+<div><span class="meta-key">Fim das inscricoes</span><span class="meta-val date">11/06/2026</span></div>
+<div><span class="meta-key">Provas</span><span class="meta-val">02/08/2026</span></div>
+</div>
+<div class="card-footer">
+<span class="card-banca">Banca: <strong>FGV</strong> - Estado: <strong>ES</strong></span>
+<a href="https://conhecimento.fgv.br/concursos" target="_blank" class="btn-edital">Ver Edital</a>
+</div>
+</article>
+<article class="card" data-cargo="pedagogo" data-status="aberto">
+<div class="card-accent mpe"></div>
+<div class="card-body">
+<div class="card-tags"><span class="tag tag-status-open">Aberto</span><span class="tag tag-cargo-ped">Pedagogo</span><span class="tag tag-orgao">MPE</span></div>
+<h2>Concurso MP-ES 2026</h2>
+<div class="card-cargo">Agente Tecnico - Especialidade: Pedagogo</div>
+<p class="card-desc">Ministerio Publico do Estado do Espirito Santo abre 60 vagas para cargos de nivel medio e superior. Inclui 1 vaga de Agente Tecnico com especialidade em Pedagogo. Organizado pela FGV.</p>
+</div>
+<div class="card-meta">
+<div><span class="meta-key">Salario inicial</span><span class="meta-val salary">R$ 7.312,44</span></div>
+<div><span class="meta-key">Vagas</span><span class="meta-val">1 vaga</span></div>
+<div><span class="meta-key">Fim das inscricoes</span><span class="meta-val date">11/06/2026</span></div>
+<div><span class="meta-key">Provas</span><span class="meta-val">02/08/2026</span></div>
+</div>
+<div class="card-footer">
+<span class="card-banca">Banca: <strong>FGV</strong> - Estado: <strong>ES</strong></span>
+<a href="https://conhecimento.fgv.br/concursos" target="_blank" class="btn-edital">Ver Edital</a>
+</div>
+</article>
+<article class="card" data-cargo="historiador" data-status="previsto">
+<div class="card-accent pref"></div>
+<div class="card-body">
+<div class="card-tags"><span class="tag tag-status-prev">Previsto</span><span class="tag tag-cargo-hist">Historiador</span><span class="tag tag-orgao">Prefeitura</span></div>
+<h2>Concurso Prefeitura de Paracatu MG 2026</h2>
+<div class="card-cargo">Historiador - Edital n 02/2026</div>
+<p class="card-desc">Prefeitura de Paracatu/MG abre 272 vagas em diversas areas de nivel superior. Inclui cargo de Historiador. Inscricoes previstas para abertura em 15 de junho de 2026.</p>
+</div>
+<div class="card-meta">
+<div><span class="meta-key">Salario</span><span class="meta-val salary">ate R$ 6.580,95</span></div>
+<div><span class="meta-key">Vagas</span><span class="meta-val">a confirmar</span></div>
+<div><span class="meta-key">Inicio inscricoes</span><span class="meta-val date">15/06/2026</span></div>
+<div><span class="meta-key">Provas</span><span class="meta-val">23/08/2026</span></div>
+</div>
+<div class="card-footer">
+<span class="card-banca">Banca: <strong>IBGP</strong> - Estado: <strong>MG</strong></span>
+<a href="https://www.ibgpconcursos.com.br" target="_blank" class="btn-edital">Ver Edital</a>
+</div>
+</article>
+<article class="card" data-cargo="pedagogo" data-status="previsto">
+<div class="card-accent tj"></div>
+<div class="card-body">
+<div class="card-tags"><span class="tag tag-status-prev">Previsto</span><span class="tag tag-cargo-ped">Pedagogo</span><span class="tag tag-orgao">Tribunal Estadual</span></div>
+<h2>Concurso TJ RS 2026</h2>
+<div class="card-cargo">Analista do Poder Judiciario - Pedagogo</div>
+<p class="card-desc">TJ do Rio Grande do Sul formou comissao organizadora em dezembro de 2025 para novo edital de Analista, que incluira Pedagogia entre as especialidades. Datas a definir.</p>
+</div>
+<div class="card-meta">
+<div><span class="meta-key">Salario base</span><span class="meta-val salary">R$ 9.226,01</span></div>
+<div><span class="meta-key">Vagas</span><span class="meta-val">a definir</span></div>
+<div><span class="meta-key">Inscricoes</span><span class="meta-val">a definir</span></div>
+<div><span class="meta-key">Banca</span><span class="meta-val">a contratar</span></div>
+</div>
+<div class="card-footer">
+<span class="card-banca">Comissao: <strong>Dez/2025</strong> - Estado: <strong>RS</strong></span>
+<a href="https://www.tjrs.jus.br" target="_blank" class="btn-edital">Ver TJ RS</a>
+</div>
+</article>
+</div>
+<div class="section-head"><h2 class="section-title">Concursos em Monitoramento</h2><span class="section-count">3 oportunidades a confirmar</span></div>
+<div class="notice-grid">
+<div class="notice-card watch"><h3>COFEN 2026 - Arquivista</h3><p>Conselho Federal de Enfermagem tem banca Quadrix contratada. Preve 16 vagas para cargos de nivel superior incluindo Arquivista. Edital nao publicado ainda.</p></div>
+<div class="notice-card watch"><h3>Senado Federal - Arquivologia</h3><p>LOA 2026 preve 100 provimentos. Especialidade de Arquivologia consta na estrutura de cargos. Ultimo edital prorrogado ate junho de 2027 - novo certame aguardado.</p></div>
+<div class="notice-card alert-style"><h3>MP-AL 2026 - Pedagogo</h3><p>Ministerio Publico de Alagoas contratou a FCC como banca. Edital iminente com aproximadamente 90 vagas administrativas. Pedagogo esperado entre as especialidades.</p></div>
+</div>
+<div class="section-head"><h2 class="section-title">Resumo Comparativo</h2></div>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Orgao</th><th>Cargo</th><th>Estado</th><th>Status</th><th>Salario</th><th>Banca</th></tr></thead>
+<tbody>
+<tr><td>MP-ES</td><td>Agente Tecnico - Historiador</td><td>ES</td><td><span class="badge tag-status-open">Aberto</span></td><td>R$ 7.312,44</td><td>FGV</td></tr>
+<tr><td>MP-ES</td><td>Agente Tecnico - Pedagogo</td><td>ES</td><td><span class="badge tag-status-open">Aberto</span></td><td>R$ 7.312,44</td><td>FGV</td></tr>
+<tr><td>Prefeitura Paracatu</td><td>Historiador</td><td>MG</td><td><span class="badge tag-status-prev">Previsto</span></td><td>ate R$ 6.580,95</td><td>IBGP</td></tr>
+<tr><td>TJ RS</td><td>Analista Judiciario - Pedagogo</td><td>RS</td><td><span class="badge tag-status-prev">Previsto</span></td><td>R$ 9.226,01</td><td>A definir</td></tr>
+</tbody>
+</table>
+</div>
+</main>
+<footer>
+<div class="footer-inner">
+<strong>ConcursoBR</strong> - Portal de Concursos para Historiador, Pedagogo e Arquivologista
+<div class="footer-note">Dados coletados em 06/05/2026. Esta pagina tem fins informativos. Consulte sempre os editais oficiais. Fontes: PCI Concursos, JC Concursos, Estrategia Concursos, Gran Cursos, FGV, IBGP, Quadrix.</div>
+</div>
+</footer>
+<script>
+function filtrar(tipo,btn){
+  var pills=document.querySelectorAll('.pill');
+  for(var i=0;i<pills.length;i++){pills[i].classList.remove('active');}
+  btn.classList.add('active');
+  var cards=document.querySelectorAll('.card');
+  var visiveis=0;
+  for(var i=0;i<cards.length;i++){
+    var card=cards[i];
+    var cargo=card.getAttribute('data-cargo');
+    var status=card.getAttribute('data-status');
+    var mostrar=false;
+    if(tipo==='todos'){mostrar=true;}
+    else if(tipo==='aberto'){mostrar=(status==='aberto');}
+    else if(tipo==='previsto'){mostrar=(status==='previsto');}
+    else{mostrar=(cargo===tipo);}
+    if(mostrar){card.removeAttribute('data-hidden');card.style.display='';visiveis++;}
+    else{card.setAttribute('data-hidden','');card.style.display='none';}
   }
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: 'DM Sans', sans-serif;
-    background: var(--paper);
-    color: var(--ink);
-    font-size: 15px;
-    line-height: 1.65;
-    min-height: 100vh;
-    overflow-x: hidden;
-  }
-  header {
-    background: var(--ink);
-    color: var(--paper);
-    padding: 0 2rem;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    border-bottom: 3px solid var(--gold);
-  }
-  .header-inner {
-    max-width: 1200px;
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    height: 64px;
-    gap: 1rem;
-  }
-  .logo {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.4rem;
-    font-weight: 900;
-    letter-spacing: -0.5px;
-    color: var(--paper);
-    text-decoration: none;
-    flex-shrink: 0;
-  }
-  .logo span { color: var(--gold-lt); }
-  .header-meta {
-    font-size: 0.75rem;
-    color: #aaa;
-    letter-spacing: 0.5px;
-    text-align: right;
-  }
-  .hero {
-    background: var(--ink);
-    color: var(--paper);
-    padding: 5rem 2rem 4rem;
-    position: relative;
-    overflow: hidden;
-  }
-  .hero::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background:
-      radial-gradient(ellipse 60% 80% at 80% 50%, rgba(184,134,11,0.12) 0%, transparent 70%),
-      radial-gradient(ellipse 40% 60% at 20% 80%, rgba(61,90,71,0.15) 0%, transparent 60%);
-    pointer-events: none;
-  }
-  .hero-inner { max-width: 1200px; margin: 0 auto; position: relative; }
-  .hero-eyebrow {
-    font-size: 0.7rem;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--gold-lt);
-    margin-bottom: 1.2rem;
-    font-weight: 500;
-  }
-  .hero h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(2.4rem, 5vw, 4rem);
-    font-weight: 900;
-    line-height: 1.1;
-    max-width: 680px;
-    margin-bottom: 1.4rem;
-  }
-  .hero h1 em { font-style: italic; color: var(--gold-lt); }
-  .hero-sub {
-    font-size: 1rem;
-    color: #bbb;
-    max-width: 520px;
-    line-height: 1.7;
-    margin-bottom: 2.5rem;
-  }
-  .hero-stats { display: flex; gap: 2.5rem; flex-wrap: wrap; }
-  .stat { display: flex; flex-direction: column; }
-  .stat-num {
-    font-family: 'Playfair Display', serif;
-    font-size: 2rem;
-    font-weight: 700;
-    color: var(--gold-lt);
-    line-height: 1;
-  }
-  .stat-label {
-    font-size: 0.72rem;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    color: #888;
-    margin-top: 0.2rem;
-  }
-  .alert {
-    background: var(--rust);
-    color: #fff;
-    padding: 0.75rem 2rem;
-    font-size: 0.82rem;
-    text-align: center;
-    letter-spacing: 0.3px;
-  }
-  .alert strong { color: #ffd580; }
-  .filters-wrap {
-    background: var(--cream);
-    border-bottom: 1px solid var(--border);
-    padding: 1.2rem 2rem;
-    position: sticky;
-    top: 64px;
-    z-index: 90;
-  }
-  .filters-inner {
-    max-width: 1200px;
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    flex-wrap: wrap;
-  }
-  .filter-label {
-    font-size: 0.72rem;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-right: 0.4rem;
-    font-weight: 500;
-  }
-  .pill {
-    border: 1.5px solid var(--border);
-    border-radius: 999px;
-    padding: 0.35rem 1rem;
-    font-size: 0.8rem;
-    font-family: 'DM Sans', sans-serif;
-    background: var(--paper);
-    color: var(--ink);
-    cursor: pointer;
-    transition: all 0.18s;
-    font-weight: 400;
-  }
-  .pill:hover { border-color: var(--gold); color: var(--gold); }
-  .pill.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-  main { max-width: 1200px; margin: 0 auto; padding: 2.5rem 2rem 4rem; }
-  .section-head {
-    display: flex;
-    align-items: baseline;
-    gap: 1rem;
-    margin-bottom: 1.8rem;
-    padding-bottom: 0.8rem;
-    border-bottom: 1px solid var(--border);
-  }
-  .section-title {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.4rem;
-    font-weight: 700;
-  }
-  .section-count { font-size: 0.75rem; color: var(--muted); letter-spacing: 0.5px; }
-  .cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-    gap: 1.4rem;
-    margin-bottom: 3.5rem;
-  }
-  .card {
-    background: #fff;
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    transition: box-shadow 0.2s, transform 0.2s;
-    position: relative;
-  }
-  .card:hover { box-shadow: 0 8px 32px rgba(14,14,14,0.1); transform: translateY(-2px); }
-  .card-accent { height: 4px; background: var(--gold); }
-  .card-accent.mpe   { background: linear-gradient(90deg, var(--rust), var(--gold)); }
-  .card-accent.tj    { background: linear-gradient(90deg, var(--slate), #4a7fa5); }
-  .card-accent.pref  { background: linear-gradient(90deg, var(--sage), #6ba88e); }
-  .card-body { padding: 1.4rem 1.5rem 1rem; flex: 1; }
-  .card-tags { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 0.9rem; }
-  .tag {
-    font-size: 0.68rem;
-    letter-spacing: 0.8px;
-    text-transform: uppercase;
-    padding: 0.2rem 0.55rem;
-    border-radius: 3px;
-    font-weight: 500;
-  }
-  .tag-status-open   { background: var(--open-bg); color: var(--open-fg); }
-  .tag-status-prev   { background: var(--prev-bg); color: var(--prev-fg); }
-  .tag-status-none   { background: var(--no-bg);   color: var(--no-fg);   }
-  .tag-cargo-hist    { background: #e8f0f8; color: #1a3a5c; }
-  .tag-cargo-ped     { background: #e8f5ee; color: #1a4a2e; }
-  .tag-cargo-arq     { background: #f5e8f0; color: #4a1a3a; }
-  .tag-orgao         { background: #f0ede8; color: #3a2a1a; }
-  .card h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.05rem;
-    font-weight: 700;
-    line-height: 1.3;
-    margin-bottom: 0.4rem;
-    color: var(--ink);
-  }
-  .card-cargo { font-size: 0.82rem; color: var(--muted); margin-bottom: 0.9rem; font-weight: 400; }
-  .card-desc { font-size: 0.84rem; color: #444; line-height: 1.6; margin-bottom: 1rem; }
-  .card-meta {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.5rem 1rem;
-    background: #fafaf8;
-    border-top: 1px solid var(--border);
-    padding: 0.9rem 1.5rem;
-    font-size: 0.78rem;
-  }
-  .meta-key {
-    font-size: 0.65rem;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    color: var(--muted);
-    display: block;
-    margin-bottom: 0.1rem;
-  }
-  .meta-val { font-weight: 500; color: var(--ink); }
-  .meta-val.salary { color: var(--sage); font-weight: 600; }
-  .meta-val.date   { color: var(--rust); }
-  .card-footer {
-    padding: 0.9rem 1.5rem;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    border-top: 1px solid var(--border);
-    gap: 0.5rem;
-    flex-wrap: wrap;
-  }
-  .card-banca { font-size: 0.73rem; color: var(--muted); }
-  .card-banca strong { color: var(--ink); }
-  .btn-edital {
-    font-family: 'DM Sans', sans-serif;
-    font-size: 0.76rem;
-    font-weight: 500;
-    padding: 0.45rem 1rem;
-    border-radius: 3px;
-    border: 1.5px solid var(--ink);
-    background: transparent;
-    color: var(--ink);
-    cursor: pointer;
-    text-decoration: none;
-    letter-spacing: 0.3px;
-    transition: all 0.16s;
-  }
-  .btn-edital:hover { background: var(--ink); color: var(--paper); }
-  .notice-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 1rem;
-    margin-bottom: 3.5rem;
-  }
-  .notice-card {
-    background: #fff;
-    border: 1px solid var(--border);
-    border-left: 4px solid var(--gold);
-    border-radius: 4px;
-    padding: 1.2rem 1.4rem;
-  }
-  .notice-car
+  document.getElementById('contador').textContent=visiveis+' concurso'+(visiveis!==1?'s':'');
+}
+</script>
+</body>
+</html>
